@@ -5,44 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atos Guia — mapa</title>
 <style>
-:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#eef0fb;background:#0b1226}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#1a1f4a,#0b1226 60%);min-height:100vh}
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#fbeff1;background:#3a0a14}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#5a1022,#3a0a14 60%);min-height:100vh}
 main{max-width:760px;margin:auto;padding:24px 16px 40px}
 header{display:flex;align-items:center;gap:12px;margin-bottom:22px}
 .logo{width:52px;height:52px;border-radius:16px;background:#f2c14e;color:#2a1f05;display:grid;place-items:center;font-size:27px;font-weight:800}
-h1{margin:0;font-size:25px}header p{margin:3px 0 0;color:#aab3d6;font-size:14px}
-.card{background:#161d3d;border:1px solid #2e3a6b;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 12px 30px #0002}
+h1{margin:0;font-size:25px}header p{margin:3px 0 0;color:#e0b3bb;font-size:14px}
+.card{background:#4a0f1c;border:1px solid #7a2a3c;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 12px 30px #0002}
 .label{color:#b9c1e3;font-size:13px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
 .big{font-size:38px;font-weight:800;letter-spacing:-1px;margin:7px 0}
-.muted{color:#aab3d6;font-size:14px}
-.track{height:11px;border-radius:99px;background:#2a3463;overflow:hidden;margin:15px 0 8px}
+.muted{color:#e0b3bb;font-size:14px}
+.track{height:11px;border-radius:99px;background:#6a1c2e;overflow:hidden;margin:15px 0 8px}
 .fill{height:100%;width:0;background:#f2c14e;border-radius:99px;transition:width .2s}
 .row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 button{font:inherit;border-radius:12px;border:0;padding:12px 15px;background:#f2c14e;color:#2a1f05;font-weight:750;cursor:pointer}
-button.secondary{background:#26305e;color:#eef0fb;border:1px solid #44528f}
+button.secondary{background:#6a1c2e;color:#fbeff1;border:1px solid #9a4557}
 button:active{transform:scale(.98)}
 .quick{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 .quick button{padding:9px 12px;font-size:14px}
 .quick button.on{background:var(--c);color:#1a1405;border-color:var(--c)}
-.mapwrap{margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid #2e3a6b}
+.mapwrap{margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid #7a2a3c}
 svg{display:block}
 .city{cursor:pointer}
-#info{margin-top:12px;background:#0f1530;border:1px solid #2e3a6b;border-radius:14px;padding:13px 14px;min-height:92px}
-#it{font-weight:750;font-size:17px}#tx{color:#d3d8f0;font-size:14px;margin-top:6px}.ps{display:grid;gap:9px}.p{display:flex;gap:10px;align-items:flex-start}.ref{flex:none;background:#f2c14e;color:#2a1f05;font-weight:750;font-size:12px;padding:3px 9px;border-radius:99px;white-space:nowrap;margin-top:1px}.pt{color:#d3d8f0;font-size:14px}#st{color:#8c96c4;font-size:12px;margin-top:6px}
+#info{margin-top:12px;background:#34080f;border:1px solid #7a2a3c;border-radius:14px;padding:13px 14px;min-height:92px}
+#it{font-weight:750;font-size:17px}#tx{color:#f0d4d9;font-size:14px;margin-top:6px}.ps{display:grid;gap:9px}.p{display:flex;gap:10px;align-items:flex-start}.ref{flex:none;background:#f2c14e;color:#2a1f05;font-weight:750;font-size:12px;padding:3px 9px;border-radius:99px;white-space:nowrap;margin-top:1px}.pt{color:#f0d4d9;font-size:14px}#st{color:#cf9aa4;font-size:12px;margin-top:6px}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:14px}
-.ch{padding:10px 0;border-radius:12px;background:#0f1530;border:1px solid #2e3a6b;color:#eef0fb;font-weight:700;text-align:center}
+.ch{padding:10px 0;border-radius:12px;background:#34080f;border:1px solid #7a2a3c;color:#fbeff1;font-weight:700;text-align:center}
 .ch.on{background:#f2c14e;color:#2a1f05;border-color:#f2c14e}
 .ch.today{outline:2px solid #6cb4ff;outline-offset:1px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
-.stat{background:#0f1530;border-radius:15px;padding:15px}.stat b{font-size:22px;display:block;margin-top:5px}
-footer{text-align:center;color:#8c96c4;font-size:12px;margin-top:22px}
+.stat{background:#34080f;border-radius:15px;padding:15px}.stat b{font-size:22px;display:block;margin-top:5px}
+footer{text-align:center;color:#cf9aa4;font-size:12px;margin-top:22px}
 @media(min-width:600px){main{padding-top:34px}.card{padding:24px}}
 
 .tabs{display:flex;gap:8px;margin-bottom:6px}
-.tabs button{flex:1;background:#26305e;color:#eef0fb;border:1px solid #44528f}
+.tabs button{flex:1;background:#6a1c2e;color:#fbeff1;border:1px solid #9a4557}
 .tabs button.on{background:#f2c14e;color:#2a1f05;border-color:#f2c14e}
 [hidden]{display:none!important}
-#mmscroll{overflow-x:auto;border-radius:16px;border:1px solid #2e3a6b;margin-top:14px;-webkit-overflow-scrolling:touch}
+#mmscroll{overflow-x:auto;border-radius:16px;border:1px solid #7a2a3c;margin-top:14px;-webkit-overflow-scrolling:touch}
 #mm{display:block;min-width:620px;width:100%;height:auto}
 .leaf{transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .3s;cursor:pointer}
 .mmline{transition:opacity .35s;animation:dash 1.2s linear infinite}
@@ -57,10 +57,10 @@ footer{text-align:center;color:#8c96c4;font-size:12px;margin-top:22px}
 @keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.6);opacity:0}}
 @keyframes burst{to{transform:translate(var(--dx),var(--dy));opacity:0}}
 @media(prefers-reduced-motion:reduce){.mmline,.bob,.pulse{animation:none}.leaf{transition:none}}
-#mmInfo{margin-top:12px;background:#0f1530;border:1px solid #2e3a6b;border-radius:14px;padding:13px 14px}
+#mmInfo{margin-top:12px;background:#34080f;border:1px solid #7a2a3c;border-radius:14px;padding:13px 14px}
 .chip{display:inline-block;background:#f2c14e;color:#2a1f05;font-weight:750;font-size:12px;padding:3px 9px;border-radius:99px;margin-left:8px;vertical-align:middle}
 #mmInfo .tt{font-weight:750;font-size:17px}
-#mmInfo .bd{color:#d3d8f0;font-size:14px;margin-top:6px}
+#mmInfo .bd{color:#f0d4d9;font-size:14px;margin-top:6px}
 #mmInfo button{margin-top:10px;padding:9px 12px;font-size:14px}
 </style>
 </head>
@@ -75,16 +75,16 @@ footer{text-align:center;color:#8c96c4;font-size:12px;margin-top:22px}
 <div class="quick" id="bt"></div>
 <div class="mapwrap">
 <svg id="map" width="100%" viewBox="0 0 380 440" role="img" aria-label="Mapa do Mediterrâneo com as rotas de Paulo">
-<rect width="380" height="440" fill="#0a1330"/>
-<g fill="#27346e" stroke="#4a5a9a" stroke-width="0.8" stroke-linejoin="round">
+<rect width="380" height="440" fill="#2a060e"/>
+<g fill="#7a2a3c" stroke="#b5586b" stroke-width="0.8" stroke-linejoin="round">
 <polygon points="128,0 380,0 380,203 335,203 316,207 308,207 284,217 266,204 248,200 226,190 224,170 212,139 208,105 208,77 206,54 195,56 185,66 176,78 180,110 182,150 188,156 176,173 170,207 159,190 153,139 135,88"/>
 <polygon points="20,0 68,0 92,26 122,81 104,95 98,130 92,156 86,130 87,88 68,61 50,24 34,0"/>
 <polygon points="335,203 380,203 380,384 311,384 314,367 322,326 330,275 332,231"/>
 <polygon points="0,170 20,190 26,222 32,258 20,292 44,332 80,347 100,372 116,400 140,370 152,330 176,343 200,372 224,390 259,387 272,380 300,383 311,384 380,384 380,440 0,440"/>
 <ellipse cx="68" cy="170" rx="18" ry="10"/><ellipse cx="198" cy="250" rx="20" ry="4"/><ellipse cx="306" cy="250" rx="12" ry="6"/>
 </g>
-<polygon points="240,0 380,0 380,48 330,38 280,40 250,46" fill="#0a1330" stroke="#4a5a9a" stroke-width="0.8"/>
-<text x="150" y="288" font-size="12" font-style="italic" fill="#5a6fa8" text-anchor="middle">Mar Mediterrâneo</text>
+<polygon points="240,0 380,0 380,48 330,38 280,40 250,46" fill="#2a060e" stroke="#b5586b" stroke-width="0.8"/>
+<text x="150" y="288" font-size="12" font-style="italic" fill="#b26a78" text-anchor="middle">Mar Mediterrâneo</text>
 <g id="routes" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
 <circle id="ring" r="10" fill="none" stroke="#fff" stroke-width="1.5" opacity="0"/>
 <g id="cities"></g>
@@ -96,12 +96,12 @@ footer{text-align:center;color:#8c96c4;font-size:12px;margin-top:22px}
 </div>
 <div id="v-mental" hidden>
 <section class="card">
-<div class="row"><div><div class="label">Mapa mental de Atos</div><div class="muted" style="margin-top:4px">Toque nos ramos para abrir e descubra cada passagem.</div></div><div style="text-align:right"><div class="label">Descobertos</div><div style="font-size:22px;font-weight:800;margin-top:4px"><span id="mmCount">0</span>/18</div></div></div>
+<div class="row"><div><div class="label">Mapa mental de Atos</div><div class="muted" style="margin-top:4px">Toque nos ramos para abrir, leia cada passagem e marque as que já viu.</div></div><div style="text-align:right"><div class="label">Marcados</div><div style="font-size:22px;font-weight:800;margin-top:4px"><span id="mmCount">0</span>/18</div></div></div>
 <div class="track"><div class="fill" id="mmBar"></div></div>
-<div class="quick"><button id="mmAll">Abrir tudo</button><button class="secondary" id="mmNone">Fechar tudo</button><button class="secondary" id="mmRand">Surpreenda-me</button></div>
+<div class="quick"><button id="mmAll">Abrir tudo</button><button class="secondary" id="mmNone">Fechar tudo</button><button class="secondary" id="mmRand">Surpreenda-me</button><button class="secondary" id="mmClear">Limpar marcações</button></div>
 <div id="mmscroll"><svg id="mm" viewBox="0 0 620 700" role="img" aria-label="Mapa mental interativo do livro de Atos">
-<rect width="620" height="700" fill="#0a1330"/>
-<g id="mmStars" fill="#2e3a6b"></g>
+<rect width="620" height="700" fill="#2a060e"/>
+<g id="mmStars" fill="#7a2a3c"></g>
 <g id="mmLines" fill="none"></g>
 <g id="mmLeaves"></g>
 <g id="mmBranches"></g>
@@ -153,7 +153,7 @@ $('bt').appendChild(b);j.b=b;
 });
 Object.keys(C).forEach(k=>{
 const d=C[k],g=document.createElementNS(NS,'g');g.setAttribute('class','city');
-g.innerHTML='<circle cx="'+d[0]+'" cy="'+d[1]+'" r="13" fill="transparent"/><circle cx="'+d[0]+'" cy="'+d[1]+'" r="'+(d[7]?5.5:4)+'" fill="#0b1226" stroke="#eef0fb" stroke-width="1.5"/><text x="'+(d[0]+d[4])+'" y="'+(d[1]+d[5])+'" text-anchor="'+d[6]+'" font-size="11" '+(d[7]?'font-weight="700" ':'')+'fill="#eef0fb" stroke="#0b1226" stroke-width="3" paint-order="stroke">'+d[2]+'</text>';
+g.innerHTML='<circle cx="'+d[0]+'" cy="'+d[1]+'" r="13" fill="transparent"/><circle cx="'+d[0]+'" cy="'+d[1]+'" r="'+(d[7]?5.5:4)+'" fill="#3a0a14" stroke="#fbeff1" stroke-width="1.5"/><text x="'+(d[0]+d[4])+'" y="'+(d[1]+d[5])+'" text-anchor="'+d[6]+'" font-size="11" '+(d[7]?'font-weight="700" ':'')+'fill="#fbeff1" stroke="#3a0a14" stroke-width="3" paint-order="stroke">'+d[2]+'</text>';
 g.onclick=()=>{stop(true);show(k,'')};
 $('cities').appendChild(g);
 });
@@ -225,19 +225,19 @@ l.line=el('line',{x1:b.p[0],y1:b.p[1],x2:l.p[0],y2:l.p[1],stroke:b.c,'stroke-wid
 const g=el('g',{class:'leaf'},$('mmLeaves'));g.style.transitionDelay=(li*70)+'ms';
 const w=Math.max(104,l.n.length*8.4+30);
 const inn=el('g',{class:'bob'},g);inn.style.animationDelay=(-(bi*3+li)*.6)+'s';
-l.rc=el('rect',{x:-w/2,y:-17,width:w,height:34,rx:17,fill:'#0f1530',stroke:b.c,'stroke-width':2},inn);
-el('text',{x:0,y:5,'text-anchor':'middle','font-size':14,'font-weight':600,fill:'#eef0fb'},inn).textContent=l.n;
+l.rc=el('rect',{x:-w/2,y:-17,width:w,height:34,rx:17,fill:'#34080f',stroke:b.c,'stroke-width':2},inn);
+el('text',{x:0,y:5,'text-anchor':'middle','font-size':14,'font-weight':600,fill:'#fbeff1'},inn).textContent=l.n;
 l.ck=el('g',{class:'ck',transform:'translate('+(w/2-6)+',-15)'},inn);
-el('circle',{r:9,fill:b.c},l.ck);el('text',{x:0,y:4,'text-anchor':'middle','font-size':12,'font-weight':800,fill:'#0b1226'},l.ck).textContent='✓';
+el('circle',{r:9,fill:b.c},l.ck);el('text',{x:0,y:4,'text-anchor':'middle','font-size':12,'font-weight':800,fill:'#3a0a14'},l.ck).textContent='✓';
 g.addEventListener('click',e=>{e.stopPropagation();openLeaf(bi,li)});
 l.g=g;
 });
 const bg=el('g',{class:'branch',transform:'translate('+b.p[0]+','+b.p[1]+')'},$('mmBranches'));
-b.rc=el('rect',{x:-75,y:-22,width:150,height:44,rx:14,fill:'#161d3d',stroke:b.c,'stroke-width':2.5},bg);
-b.t1=el('text',{x:-12,y:-3,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#eef0fb'},bg);b.t1.textContent=b.n;
-b.t2=el('text',{x:-12,y:14,'text-anchor':'middle','font-size':12,fill:'#aab3d6'},bg);b.t2.textContent=b.s;
+b.rc=el('rect',{x:-75,y:-22,width:150,height:44,rx:14,fill:'#4a0f1c',stroke:b.c,'stroke-width':2.5},bg);
+b.t1=el('text',{x:-12,y:-3,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#fbeff1'},bg);b.t1.textContent=b.n;
+b.t2=el('text',{x:-12,y:14,'text-anchor':'middle','font-size':12,fill:'#e0b3bb'},bg);b.t2.textContent=b.s;
 b.kc=el('circle',{cx:57,cy:0,r:10,fill:b.c},bg);
-b.kt=el('text',{x:57,y:5,'text-anchor':'middle','font-size':15,'font-weight':800,fill:'#0b1226'},bg);b.kt.textContent='+';
+b.kt=el('text',{x:57,y:5,'text-anchor':'middle','font-size':15,'font-weight':800,fill:'#3a0a14'},bg);b.kt.textContent='+';
 bg.addEventListener('click',()=>toggleB(bi));
 b.open=false;paintB(b);
 });
@@ -248,11 +248,11 @@ el('text',{x:0,y:2,'text-anchor':'middle','font-size':26,'font-weight':800,fill:
 el('text',{x:0,y:22,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#2a1f05'},hub).textContent='At 1:8';
 hub.addEventListener('click',()=>{const all=MM.every(b=>b.open);MM.forEach((b,i)=>setB(i,!all))});
 function paintB(b){
-b.rc.setAttribute('fill',b.open?b.c:'#161d3d');
-b.t1.setAttribute('fill',b.open?'#0b1226':'#eef0fb');
-b.t2.setAttribute('fill',b.open?'#0b1226':'#aab3d6');
-b.kc.setAttribute('fill',b.open?'#0b1226':b.c);
-b.kt.setAttribute('fill',b.open?b.c:'#0b1226');
+b.rc.setAttribute('fill',b.open?b.c:'#4a0f1c');
+b.t1.setAttribute('fill',b.open?'#3a0a14':'#fbeff1');
+b.t2.setAttribute('fill',b.open?'#3a0a14':'#e0b3bb');
+b.kc.setAttribute('fill',b.open?'#3a0a14':b.c);
+b.kt.setAttribute('fill',b.open?b.c:'#3a0a14');
 b.kt.textContent=b.open?'−':'+';
 b.L.forEach(l=>{
 const o=b.open;
@@ -260,7 +260,7 @@ l.g.style.transform=o?'translate('+l.p[0]+'px,'+l.p[1]+'px) scale(1)':'translate
 l.g.style.opacity=o?1:0;l.g.style.pointerEvents=o?'auto':'none';
 l.line.style.opacity=o?.75:0;
 l.ck.style.opacity=disc.has(l.id)?1:0;
-l.rc.setAttribute('fill',disc.has(l.id)?'#1d2552':'#0f1530');
+l.rc.setAttribute('fill',disc.has(l.id)?'#6a1c2e':'#34080f');
 l.rc.setAttribute('stroke-width',selL===l?4:2);
 });
 }
@@ -276,24 +276,35 @@ c.style.setProperty('--dx',Math.cos(a)*r+'px');c.style.setProperty('--dy',Math.s
 setTimeout(()=>c.remove(),1000);
 }
 }
-function openLeaf(bi,li){
-const b=MM[bi],l=b.L[li];
-if(!b.open)setB(bi,true);
-selL=l;
-const was=disc.size;disc.add(l.id);
-try{ls.set('atos_disc',JSON.stringify([...disc]))}catch(e){}
-MM.forEach(paintB);counter();
+function save(){try{ls.set('atos_disc',JSON.stringify([...disc]))}catch(e){}}
+function renderInfo(l){
 const box=$('mmInfo');box.textContent='';
 const t=document.createElement('div');t.className='tt';t.textContent=l.n;
 const chip=document.createElement('span');chip.className='chip';chip.textContent=l.r;t.appendChild(chip);
 box.appendChild(t);
 const d=document.createElement('div');d.className='bd';d.textContent=l.t;box.appendChild(d);
 if(l.x){const x=document.createElement('div');x.className='bd';x.style.color='#f2c14e';x.textContent='Curiosidade: '+l.x;box.appendChild(x)}
-if(l.go){const gb=document.createElement('button');gb.textContent='Ver no mapa geográfico';gb.onclick=()=>goMap(l.go);box.appendChild(gb)}
-if(disc.size===total&&was<total){const f=document.createElement('div');f.className='bd';f.style.color='#5ee0b0';f.style.fontWeight='700';f.textContent='Parabéns! Você descobriu todas as passagens do mapa.';box.appendChild(f);spark()}
+const row=document.createElement('div');row.className='quick';
+const sb=document.createElement('button');const on=disc.has(l.id);
+sb.textContent=on?'Desmarcar':'Marcar como visto';if(on)sb.className='secondary';
+sb.onclick=()=>toggleSel(l);row.appendChild(sb);
+if(l.go){const gb=document.createElement('button');gb.className='secondary';gb.textContent='Ver no mapa geográfico';gb.onclick=()=>goMap(l.go);row.appendChild(gb)}
+box.appendChild(row);
+}
+function toggleSel(l){
+const was=disc.size;
+if(disc.has(l.id))disc.delete(l.id);else disc.add(l.id);
+save();MM.forEach(paintB);counter();renderInfo(l);
+if(disc.size===total&&was<total){const f=document.createElement('div');f.className='bd';f.style.color='#5ee0b0';f.style.fontWeight='700';f.textContent='Parabéns! Você marcou todas as passagens do mapa.';$('mmInfo').appendChild(f);spark()}
+}
+function openLeaf(bi,li){
+const b=MM[bi],l=b.L[li];
+if(!b.open)setB(bi,true);
+selL=l;MM.forEach(paintB);renderInfo(l);
 const sc=$('mmscroll'),k=$('mm').clientWidth/620;
 sc.scrollTo({left:Math.max(0,l.p[0]*k-sc.clientWidth/2),behavior:'smooth'});
 }
+$('mmClear').onclick=()=>{disc.clear();save();MM.forEach(paintB);counter();if(selL)renderInfo(selL)};
 $('mmAll').onclick=()=>MM.forEach((b,i)=>setB(i,true));
 $('mmNone').onclick=()=>MM.forEach((b,i)=>setB(i,false));
 $('mmRand').onclick=()=>{
