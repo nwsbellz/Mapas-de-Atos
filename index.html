@@ -5,45 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atos Guia — mapa</title>
 <style>
-:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#fbeff1;background:#3a0a14}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#5a1022,#3a0a14 60%);min-height:100vh}
-main{max-width:760px;margin:auto;padding:24px 16px 40px}
-header{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.logo{width:52px;height:52px;border-radius:16px;background:#f2c14e;color:#2a1f05;display:grid;place-items:center;font-size:27px;font-weight:800}
-h1{margin:0;font-size:25px}header p{margin:3px 0 0;color:#e0b3bb;font-size:14px}
-.card{background:#4a0f1c;border:1px solid #7a2a3c;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 12px 30px #0002}
-.label{color:#b9c1e3;font-size:13px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
-.big{font-size:38px;font-weight:800;letter-spacing:-1px;margin:7px 0}
-.muted{color:#e0b3bb;font-size:14px}
-.track{height:11px;border-radius:99px;background:#6a1c2e;overflow:hidden;margin:15px 0 8px}
-.fill{height:100%;width:0;background:#f2c14e;border-radius:99px;transition:width .2s}
+:root{font-family:'Patrick Hand','Gaegu','Comic Sans MS',cursive;font-size:19px;color:#7a0c10;background:#efe6dc}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;position:relative;overflow-x:hidden;background-color:#efe6dc;background-image:radial-gradient(#dccab8 1px,transparent 1.2px);background-size:22px 22px}
+main{position:relative;z-index:1;max-width:760px;margin:auto;padding:40px 16px 130px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.logo{width:52px;height:52px;border-radius:50% 46% 52% 48%/48% 52% 46% 50%;background:#a3141b;display:grid;place-items:center;border:2px solid #7a0c10}
+h1{margin:0;font-size:40px;line-height:1;font-weight:400;color:#8b0f12}
+header p{margin:3px 0 0;color:#a05555;font-size:18px}
+.divider{display:block;width:100%;height:auto;margin:0 0 8px;overflow:visible}
+.card{background:#f9f3ea;border:2.5px solid #8b1a1f;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;padding:22px 22px;margin:14px 0;box-shadow:4px 4px 0 #d9c3b0}
+.label{color:#a3141b;font-size:19px;letter-spacing:.04em;font-weight:700}
+.big{font-size:40px;font-weight:700;margin:7px 0}
+.muted{color:#a05555;font-size:17px}
+.track{height:14px;border-radius:99px;background:#ecdccb;border:2px solid #8b1a1f;overflow:hidden;margin:15px 0 8px}
+.fill{height:100%;width:0;background:#a3141b;transition:width .2s}
 .row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-button{font:inherit;border-radius:12px;border:0;padding:12px 15px;background:#f2c14e;color:#2a1f05;font-weight:750;cursor:pointer}
-button.secondary{background:#6a1c2e;color:#fbeff1;border:1px solid #9a4557}
-button:active{transform:scale(.98)}
+button{font:inherit;font-size:18px;font-weight:700;border-radius:14px 20px 16px 22px/20px 14px 22px 16px;border:2px solid #7a0c10;padding:8px 15px;background:#a3141b;color:#fff8ef;cursor:pointer;box-shadow:2px 2px 0 #d9c3b0}
+button.secondary{background:#f9f3ea;color:#7a0c10;border:2px solid #8b1a1f}
+button:active{transform:translate(1px,1px);box-shadow:none}
 .quick{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-.quick button{padding:9px 12px;font-size:14px}
-.quick button.on{background:var(--c);color:#1a1405;border-color:var(--c)}
-.mapwrap{margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid #7a2a3c}
+.quick button{padding:6px 12px;font-size:17px}
+.quick button.on{background:var(--c);color:#fff8ef;border-color:#5a0a0e}
+.mapwrap{margin-top:14px;border-radius:20px 14px 22px 16px;overflow:hidden;border:2.5px solid #8b1a1f}
 svg{display:block}
 .city{cursor:pointer}
-#info{margin-top:12px;background:#34080f;border:1px solid #7a2a3c;border-radius:14px;padding:13px 14px;min-height:92px}
-#it{font-weight:750;font-size:17px}#tx{color:#f0d4d9;font-size:14px;margin-top:6px}.ps{display:grid;gap:9px}.p{display:flex;gap:10px;align-items:flex-start}.ref{flex:none;background:#f2c14e;color:#2a1f05;font-weight:750;font-size:12px;padding:3px 9px;border-radius:99px;white-space:nowrap;margin-top:1px}.pt{color:#f0d4d9;font-size:14px}#st{color:#cf9aa4;font-size:12px;margin-top:6px}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:14px}
-.ch{padding:10px 0;border-radius:12px;background:#34080f;border:1px solid #7a2a3c;color:#fbeff1;font-weight:700;text-align:center}
-.ch.on{background:#f2c14e;color:#2a1f05;border-color:#f2c14e}
-.ch.today{outline:2px solid #6cb4ff;outline-offset:1px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
-.stat{background:#34080f;border-radius:15px;padding:15px}.stat b{font-size:22px;display:block;margin-top:5px}
-footer{text-align:center;color:#cf9aa4;font-size:12px;margin-top:22px}
-@media(min-width:600px){main{padding-top:34px}.card{padding:24px}}
-
-.tabs{display:flex;gap:8px;margin-bottom:6px}
-.tabs button{flex:1;background:#6a1c2e;color:#fbeff1;border:1px solid #9a4557}
-.tabs button.on{background:#f2c14e;color:#2a1f05;border-color:#f2c14e}
+#info{margin-top:14px;background:#fffaf2;border:2px dashed #8b1a1f;border-radius:16px;padding:13px 14px;min-height:92px}
+#it{font-weight:700;font-size:23px;color:#8b0f12}#tx{color:#5a0a0e;font-size:18px;margin-top:6px}.ps{display:grid;gap:9px}.p{display:flex;gap:10px;align-items:flex-start}.ref{flex:none;background:#a3141b;color:#fff8ef;font-weight:700;font-size:15px;padding:1px 10px;border-radius:99px;white-space:nowrap;margin-top:2px}.pt{color:#5a0a0e;font-size:18px;line-height:1.25}#st{color:#a05555;font-size:15px;margin-top:6px}
+footer{text-align:center;color:#a05555;font-size:16px;margin-top:26px}
+@media(min-width:600px){main{padding-top:44px}.card{padding:26px}}
+.tabs{display:flex;gap:10px;margin:6px 0}
+.tabs button{flex:1;background:#f9f3ea;color:#7a0c10;border:2px solid #8b1a1f;font-size:20px;padding:8px}
+.tabs button.on{background:#a3141b;color:#fff8ef;border-color:#7a0c10}
 [hidden]{display:none!important}
-#mmscroll{overflow-x:auto;border-radius:16px;border:1px solid #7a2a3c;margin-top:14px;-webkit-overflow-scrolling:touch}
+#mmscroll{overflow-x:auto;border-radius:20px 14px 22px 16px;border:2.5px solid #8b1a1f;margin-top:14px;-webkit-overflow-scrolling:touch}
 #mm{display:block;min-width:620px;width:100%;height:auto}
+svg text{font-family:inherit}
 .leaf{transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .3s;cursor:pointer}
 .mmline{transition:opacity .35s;animation:dash 1.2s linear infinite}
 .branch{cursor:pointer}
@@ -52,22 +49,40 @@ footer{text-align:center;color:#cf9aa4;font-size:12px;margin-top:22px}
 .bob{animation:bob 3.4s ease-in-out infinite}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
 .spark{animation:burst .9s ease-out forwards}
+.stk{position:absolute;z-index:5;pointer-events:none;overflow:visible}
 @keyframes dash{to{stroke-dashoffset:-22}}
 @keyframes bob{50%{transform:translateY(-3px)}}
 @keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.6);opacity:0}}
 @keyframes burst{to{transform:translate(var(--dx),var(--dy));opacity:0}}
 @media(prefers-reduced-motion:reduce){.mmline,.bob,.pulse{animation:none}.leaf{transition:none}}
-#mmInfo{margin-top:12px;background:#34080f;border:1px solid #7a2a3c;border-radius:14px;padding:13px 14px}
-.chip{display:inline-block;background:#f2c14e;color:#2a1f05;font-weight:750;font-size:12px;padding:3px 9px;border-radius:99px;margin-left:8px;vertical-align:middle}
-#mmInfo .tt{font-weight:750;font-size:17px}
-#mmInfo .bd{color:#f0d4d9;font-size:14px;margin-top:6px}
-#mmInfo button{margin-top:10px;padding:9px 12px;font-size:14px}
+#mmInfo{margin-top:14px;background:#fffaf2;border:2px dashed #8b1a1f;border-radius:16px;padding:13px 14px}
+.chip{display:inline-block;background:#a3141b;color:#fff8ef;font-weight:700;font-size:15px;padding:1px 10px;border-radius:99px;margin-left:8px;vertical-align:middle}
+#mmInfo .tt{font-weight:700;font-size:23px;color:#8b0f12}
+#mmInfo .bd{color:#5a0a0e;font-size:18px;margin-top:6px;line-height:1.25}
+#mmInfo button{margin-top:10px;padding:6px 12px;font-size:17px}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="wob2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter>
+<filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter>
+<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="5" height="5" fill="#b3141a"/><line x1="0" y1="0" x2="0" y2="5" stroke="#7d0a10" stroke-width="1.7"/></pattern>
+<symbol id="star" viewBox="0 0 100 100" overflow="visible"><polygon points="50,4 60,38.2 95.7,37.2 66.2,57.3 78.2,90.8 50,69 21.8,90.8 33.8,57.3 4.3,37.2 40,38.2" fill="url(#hatch)" stroke="#fff8ef" stroke-width="8" stroke-linejoin="round" paint-order="stroke" filter="url(#wob)"/></symbol>
+<symbol id="ast" viewBox="0 0 100 100" overflow="visible"><g stroke="#a3141b" stroke-width="5" stroke-linecap="round" fill="none" filter="url(#wob)"><path d="M50 8V92M8 50H92M20 20L80 80M80 20L20 80M50 22V78M22 50H78"/></g></symbol>
+</defs></svg>
+<svg class="stk" style="top:-34px;left:-40px;width:92px;height:92px;transform:rotate(-14deg)" viewBox="0 0 100 100"><use href="#star"/></svg>
+<svg class="stk" style="top:4px;right:-30px;width:92px;height:92px;transform:rotate(14deg)" viewBox="0 0 100 100"><use href="#star"/></svg>
+<svg class="stk" style="top:28px;right:92px;width:34px;height:34px" viewBox="0 0 100 100"><use href="#ast"/></svg>
+<svg class="stk" style="top:520px;left:-12px;width:42px;height:42px" viewBox="0 0 100 100"><use href="#ast"/></svg>
+<svg class="stk" style="top:900px;right:-20px;width:40px;height:40px" viewBox="0 0 100 100"><use href="#ast"/></svg>
+<svg class="stk" style="bottom:-26px;left:-30px;width:128px;height:128px;transform:rotate(10deg)" viewBox="0 0 100 100"><use href="#star"/></svg>
+<svg class="stk" style="bottom:14px;right:-24px;width:96px;height:96px;transform:rotate(-18deg)" viewBox="0 0 100 100"><use href="#star"/></svg>
+<svg class="stk" style="bottom:70px;left:96px;width:34px;height:34px" viewBox="0 0 100 100"><use href="#ast"/></svg>
 <main>
-<header><div class="logo">A</div><div><h1>Atos Guia</h1><p>Explore Atos no mapa e no mapa mental.</p></div></header>
+<header><div class="logo"><svg viewBox="0 0 40 40" width="32" height="32"><path d="M20 4V36M10 14H30" stroke="#fff8ef" stroke-width="4.5" stroke-linecap="round" fill="none"/></svg></div><div><h1>Atos Guia</h1><p>Explore Atos no mapa e no mapa mental.</p></div></header>
 
+<svg class="divider" viewBox="0 0 600 64" role="presentation"><g fill="none" stroke="#8b1a1f" stroke-width="2.2" stroke-linecap="round" filter="url(#wob)"><path d="M0 50H255"/><path d="M345 50H600"/><rect x="255" y="38" width="90" height="24" rx="4"/><path d="M300 38C305 8 345 44 372 26S425 22 440 40"/><path d="M440 8V50M428 18H452"/></g><text x="300" y="55" text-anchor="middle" font-size="16" fill="#8b1a1f">Atos 1:8</text></svg>
 <nav class="tabs"><button id="tabMap" class="on" onclick="showTab('map')">Mapa geográfico</button><button id="tabMental" onclick="showTab('mental')">Mapa mental</button></nav>
 <div id="v-map">
 <section class="card">
@@ -75,20 +90,20 @@ footer{text-align:center;color:#cf9aa4;font-size:12px;margin-top:22px}
 <div class="quick" id="bt"></div>
 <div class="mapwrap">
 <svg id="map" width="100%" viewBox="0 0 380 440" role="img" aria-label="Mapa do Mediterrâneo com as rotas de Paulo">
-<rect width="380" height="440" fill="#2a060e"/>
-<g fill="#7a2a3c" stroke="#b5586b" stroke-width="0.8" stroke-linejoin="round">
+<rect width="380" height="440" fill="#e6d5c1"/>
+<g fill="#f8f1e7" stroke="#8b1a1f" stroke-width="1.3" stroke-linejoin="round" filter="url(#wob)">
 <polygon points="128,0 380,0 380,203 335,203 316,207 308,207 284,217 266,204 248,200 226,190 224,170 212,139 208,105 208,77 206,54 195,56 185,66 176,78 180,110 182,150 188,156 176,173 170,207 159,190 153,139 135,88"/>
 <polygon points="20,0 68,0 92,26 122,81 104,95 98,130 92,156 86,130 87,88 68,61 50,24 34,0"/>
 <polygon points="335,203 380,203 380,384 311,384 314,367 322,326 330,275 332,231"/>
 <polygon points="0,170 20,190 26,222 32,258 20,292 44,332 80,347 100,372 116,400 140,370 152,330 176,343 200,372 224,390 259,387 272,380 300,383 311,384 380,384 380,440 0,440"/>
 <ellipse cx="68" cy="170" rx="18" ry="10"/><ellipse cx="198" cy="250" rx="20" ry="4"/><ellipse cx="306" cy="250" rx="12" ry="6"/>
 </g>
-<polygon points="240,0 380,0 380,48 330,38 280,40 250,46" fill="#2a060e" stroke="#b5586b" stroke-width="0.8"/>
-<text x="150" y="288" font-size="12" font-style="italic" fill="#b26a78" text-anchor="middle">Mar Mediterrâneo</text>
+<polygon points="240,0 380,0 380,48 330,38 280,40 250,46" fill="#e6d5c1" stroke="#8b1a1f" stroke-width="1.3"/>
+<text x="150" y="288" font-size="12" font-style="italic" fill="#a8715f" text-anchor="middle">Mar Mediterrâneo</text>
 <g id="routes" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
-<circle id="ring" r="10" fill="none" stroke="#fff" stroke-width="1.5" opacity="0"/>
+<circle id="ring" r="10" fill="none" stroke="#5a0a0e" stroke-width="1.5" opacity="0"/>
 <g id="cities"></g>
-<circle id="trav" r="5" fill="#1a1405" stroke="#fff" stroke-width="2.5" opacity="0"/>
+<circle id="trav" r="5" fill="#fff8ef" stroke="#5a0a0e" stroke-width="2.5" opacity="0"/>
 </svg>
 </div>
 <div id="info"><div id="it">Escolha uma viagem</div><div id="tx">Toque em um botão para ver Paulo percorrer a rota, ou toque numa cidade.</div><div id="st"></div></div>
@@ -100,8 +115,8 @@ footer{text-align:center;color:#cf9aa4;font-size:12px;margin-top:22px}
 <div class="track"><div class="fill" id="mmBar"></div></div>
 <div class="quick"><button id="mmAll">Abrir tudo</button><button class="secondary" id="mmNone">Fechar tudo</button><button class="secondary" id="mmRand">Surpreenda-me</button><button class="secondary" id="mmClear">Limpar marcações</button></div>
 <div id="mmscroll"><svg id="mm" viewBox="0 0 620 700" role="img" aria-label="Mapa mental interativo do livro de Atos">
-<rect width="620" height="700" fill="#2a060e"/>
-<g id="mmStars" fill="#7a2a3c"></g>
+<rect width="620" height="700" fill="#efe3d3"/>
+<g id="mmStars" fill="#d6b9a3"></g>
 <g id="mmLines" fill="none"></g>
 <g id="mmLeaves"></g>
 <g id="mmBranches"></g>
@@ -133,11 +148,11 @@ mal:[72,227,'Malta',[["At 27:41-44", "O navio encalha, mas todos chegam salvos �
 rom:[50,23,'Roma',[["At 28:14-16", "Paulo chega a Roma, irmãos vêm ao seu encontro e ele mora com um soldado."], ["At 28:23-24", "Explica o reino de Deus do amanhecer ao entardecer."], ["At 28:30-31", "Por dois anos prega o reino, sem impedimento."]],12,4,'start',1]
 };
 const J=[
-{n:'Conversão',c:'#6cb4ff',r:['jer','dam','tar']},
-{n:'1ª viagem',c:'#5ee0b0',r:['ant','chi','pis','ico','ant']},
-{n:'2ª viagem',c:'#ff8a65',r:['ant','tar','ico','tro','fil','cor','efe','ces','ant']},
-{n:'3ª viagem',c:'#ff7eb6',r:['ant','efe','fil','cor','fil','tro','ces','jer']},
-{n:'Rumo a Roma',c:'#f2c14e',r:['ces','mal','rom']}
+{n:'Conversão',c:'#2f6fb3',r:['jer','dam','tar']},
+{n:'1ª viagem',c:'#1f8f6b',r:['ant','chi','pis','ico','ant']},
+{n:'2ª viagem',c:'#c0452a',r:['ant','tar','ico','tro','fil','cor','efe','ces','ant']},
+{n:'3ª viagem',c:'#c2407f',r:['ant','efe','fil','cor','fil','tro','ces','jer']},
+{n:'Rumo a Roma',c:'#b8860b',r:['ces','mal','rom']}
 ];
 const NS='http://www.w3.org/2000/svg';
 const paths=[],cums=[];let cur=-1,raf=0;
@@ -153,7 +168,7 @@ $('bt').appendChild(b);j.b=b;
 });
 Object.keys(C).forEach(k=>{
 const d=C[k],g=document.createElementNS(NS,'g');g.setAttribute('class','city');
-g.innerHTML='<circle cx="'+d[0]+'" cy="'+d[1]+'" r="13" fill="transparent"/><circle cx="'+d[0]+'" cy="'+d[1]+'" r="'+(d[7]?5.5:4)+'" fill="#3a0a14" stroke="#fbeff1" stroke-width="1.5"/><text x="'+(d[0]+d[4])+'" y="'+(d[1]+d[5])+'" text-anchor="'+d[6]+'" font-size="11" '+(d[7]?'font-weight="700" ':'')+'fill="#fbeff1" stroke="#3a0a14" stroke-width="3" paint-order="stroke">'+d[2]+'</text>';
+g.innerHTML='<circle cx="'+d[0]+'" cy="'+d[1]+'" r="13" fill="transparent"/><circle cx="'+d[0]+'" cy="'+d[1]+'" r="'+(d[7]?5.5:4)+'" fill="#fff8ef" stroke="#5a0a0e" stroke-width="1.5"/><text x="'+(d[0]+d[4])+'" y="'+(d[1]+d[5])+'" text-anchor="'+d[6]+'" font-size="13" '+(d[7]?'font-weight="700" ':'')+'fill="#5a0a0e" stroke="#f3e9dc" stroke-width="3" paint-order="stroke">'+d[2]+'</text>';
 g.onclick=()=>{stop(true);show(k,'')};
 $('cities').appendChild(g);
 });
@@ -187,27 +202,27 @@ raf=requestAnimationFrame(f);
 
 
 const MM=[
-{n:'Jerusalém',s:'At 1–7',c:'#ff8a65',p:[310,225],L:[
+{n:'Jerusalém',s:'At 1–7',c:'#c0452a',p:[310,225],L:[
 {n:'Pentecostes',r:'At 2:1-41',t:'O Espírito vem sobre os discípulos na festa de Pentecostes. Pedro prega e cerca de três mil pessoas são batizadas naquele dia.',x:'Gente de várias nações ouve o evangelho na própria língua (At 2:5-11).',go:{c:'jer'},p:[170,85]},
 {n:'Igreja unida',r:'At 2:42-47',t:'Os crentes se dedicam ao ensino dos apóstolos, à comunhão, ao partir do pão e às orações, e repartem seus bens conforme a necessidade.',go:{c:'jer'},p:[310,62]},
 {n:'Estêvão',r:'At 6–7',t:'Escolhido para servir, Estêvão é levado ao conselho, faz um longo discurso e é apedrejado. Saulo aprova a sua morte.',x:'É o primeiro mártir cristão registrado em Atos.',go:{c:'jer'},p:[450,85]}]},
-{n:'Judeia e Samaria',s:'At 8–12',c:'#6cb4ff',p:[410,290],L:[
+{n:'Judeia e Samaria',s:'At 8–12',c:'#2f6fb3',p:[410,290],L:[
 {n:'Filipe e o etíope',r:'At 8:26-40',t:'Um anjo envia Filipe a um caminho no deserto. Ali ele explica Isaías a um oficial etíope, que crê e é batizado.',p:[525,150]},
 {n:'Saulo convertido',r:'At 9:1-19',t:'No caminho de Damasco, Jesus aparece a Saulo. Cego, ele é ajudado por Ananias, recupera a vista e é batizado.',go:{c:'dam'},p:[525,195]},
 {n:'Cornélio',r:'At 10',t:'Pedro tem uma visão e vai à casa do centurião Cornélio, em Cesareia. O Espírito desce sobre os gentios que ouvem a mensagem.',x:'Marca a abertura do evangelho aos não judeus.',go:{c:'ces'},p:[525,240]}]},
-{n:'Viagens de Paulo',s:'At 13–21',c:'#5ee0b0',p:[410,430],L:[
+{n:'Viagens de Paulo',s:'At 13–21',c:'#1f8f6b',p:[410,430],L:[
 {n:'1ª viagem',r:'At 13–14',t:'Barnabé e Paulo são enviados de Antioquia, passam por Chipre e pelo interior da Ásia Menor, pregam também aos gentios e voltam fortalecendo as igrejas.',go:{j:1},p:[525,475]},
 {n:'2ª viagem',r:'At 15:36–18:22',t:'Paulo parte com Silas, recebe a visão do macedônio em Trôade e vê igrejas nascerem em Filipos, Tessalônica e Corinto.',go:{j:2},p:[525,520]},
 {n:'3ª viagem',r:'At 18:23–21:17',t:'Paulo fortalece os discípulos, permanece cerca de três anos em Éfeso e depois segue em direção a Jerusalém.',go:{j:3},p:[525,565]}]},
-{n:'Rumo a Roma',s:'At 21–28',c:'#f2c14e',p:[310,495],L:[
+{n:'Rumo a Roma',s:'At 21–28',c:'#b8860b',p:[310,495],L:[
 {n:'Julgamentos',r:'At 24–26',t:'Preso, Paulo se defende diante de Félix, Festo e Agripa e apela a César.',go:{c:'ces'},p:[170,640]},
 {n:'Naufrágio',r:'At 27',t:'Uma tempestade de quatorze dias no mar. Paulo anima os 276 a bordo e todos chegam salvos.',go:{c:'mal'},p:[310,665]},
 {n:'Em Roma',r:'At 28',t:'Paulo chega a Roma, vive em casa alugada sob guarda e prega o reino de Deus por dois anos, sem impedimento.',go:{c:'rom'},p:[450,640]}]},
-{n:'Personagens',s:'Quem age',c:'#ff7eb6',p:[210,430],L:[
+{n:'Personagens',s:'Quem age',c:'#c2407f',p:[210,430],L:[
 {n:'Pedro',r:'At 2; 3; 10',t:'Líder entre os apóstolos nos primeiros capítulos: prega em Pentecostes, cura um coxo e abre a porta aos gentios em Cesareia.',p:[95,475]},
 {n:'Paulo',r:'At 9; 13–28',t:'De perseguidor (Saulo) a grande missionário dos gentios. Mais da metade do livro gira em torno dele.',p:[95,520]},
 {n:'Barnabé',r:'At 9:27; 11:25-26',t:'O encorajador: apresenta Saulo aos apóstolos, vai buscá-lo em Tarso e parte com ele na 1ª viagem.',go:{c:'ant'},p:[95,565]}]},
-{n:'Espírito Santo',s:'O fio condutor',c:'#b9a7ff',p:[210,290],L:[
+{n:'Espírito Santo',s:'O fio condutor',c:'#7a5cc2',p:[210,290],L:[
 {n:'A promessa',r:'At 1:8',t:'Jesus promete poder aos discípulos para serem suas testemunhas em Jerusalém, na Judeia, em Samaria e até os confins da terra.',x:'Esse versículo funciona como o roteiro do livro inteiro.',p:[95,150]},
 {n:'Outras línguas',r:'At 2:4',t:'Os discípulos ficam cheios do Espírito e começam a falar em outras línguas.',go:{c:'jer'},p:[95,195]},
 {n:'O guia',r:'At 16:6-7',t:'O Espírito impede Paulo de pregar na Ásia e na Bitínia e o conduz rumo à Macedônia.',go:{c:'tro'},p:[95,240]}]}
@@ -225,34 +240,34 @@ l.line=el('line',{x1:b.p[0],y1:b.p[1],x2:l.p[0],y2:l.p[1],stroke:b.c,'stroke-wid
 const g=el('g',{class:'leaf'},$('mmLeaves'));g.style.transitionDelay=(li*70)+'ms';
 const w=Math.max(104,l.n.length*8.4+30);
 const inn=el('g',{class:'bob'},g);inn.style.animationDelay=(-(bi*3+li)*.6)+'s';
-l.rc=el('rect',{x:-w/2,y:-17,width:w,height:34,rx:17,fill:'#34080f',stroke:b.c,'stroke-width':2},inn);
-el('text',{x:0,y:5,'text-anchor':'middle','font-size':14,'font-weight':600,fill:'#fbeff1'},inn).textContent=l.n;
+l.rc=el('rect',{x:-w/2,y:-17,width:w,height:34,rx:17,fill:'#fbf5ec',stroke:b.c,'stroke-width':2,filter:'url(#wob2)'},inn);
+el('text',{x:0,y:5,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#5a0a0e'},inn).textContent=l.n;
 l.ck=el('g',{class:'ck',transform:'translate('+(w/2-6)+',-15)'},inn);
-el('circle',{r:9,fill:b.c},l.ck);el('text',{x:0,y:4,'text-anchor':'middle','font-size':12,'font-weight':800,fill:'#3a0a14'},l.ck).textContent='✓';
+el('circle',{r:9,fill:b.c},l.ck);el('text',{x:0,y:4,'text-anchor':'middle','font-size':12,'font-weight':800,fill:'#fff8ef'},l.ck).textContent='✓';
 g.addEventListener('click',e=>{e.stopPropagation();openLeaf(bi,li)});
 l.g=g;
 });
 const bg=el('g',{class:'branch',transform:'translate('+b.p[0]+','+b.p[1]+')'},$('mmBranches'));
-b.rc=el('rect',{x:-75,y:-22,width:150,height:44,rx:14,fill:'#4a0f1c',stroke:b.c,'stroke-width':2.5},bg);
-b.t1=el('text',{x:-12,y:-3,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#fbeff1'},bg);b.t1.textContent=b.n;
-b.t2=el('text',{x:-12,y:14,'text-anchor':'middle','font-size':12,fill:'#e0b3bb'},bg);b.t2.textContent=b.s;
+b.rc=el('rect',{x:-75,y:-22,width:150,height:44,rx:14,fill:'#fbf5ec',stroke:b.c,'stroke-width':2.5,filter:'url(#wob2)'},bg);
+b.t1=el('text',{x:-12,y:-3,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#5a0a0e'},bg);b.t1.textContent=b.n;
+b.t2=el('text',{x:-12,y:14,'text-anchor':'middle','font-size':14,fill:'#8a4a4a'},bg);b.t2.textContent=b.s;
 b.kc=el('circle',{cx:57,cy:0,r:10,fill:b.c},bg);
 b.kt=el('text',{x:57,y:5,'text-anchor':'middle','font-size':15,'font-weight':800,fill:'#3a0a14'},bg);b.kt.textContent='+';
 bg.addEventListener('click',()=>toggleB(bi));
 b.open=false;paintB(b);
 });
 const hub=el('g',{transform:'translate('+HUB+')',style:'cursor:pointer'},$('mmHub'));
-el('circle',{r:50,fill:'none',stroke:'#f2c14e','stroke-width':3,class:'pulse'},hub);
-el('circle',{r:50,fill:'#f2c14e'},hub);
-el('text',{x:0,y:2,'text-anchor':'middle','font-size':26,'font-weight':800,fill:'#2a1f05'},hub).textContent='Atos';
-el('text',{x:0,y:22,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#2a1f05'},hub).textContent='At 1:8';
+el('circle',{r:50,fill:'none',stroke:'#a3141b','stroke-width':3,class:'pulse'},hub);
+el('circle',{r:50,fill:'#a3141b',filter:'url(#wob2)'},hub);
+el('text',{x:0,y:2,'text-anchor':'middle','font-size':30,'font-weight':700,fill:'#fff8ef'},hub).textContent='Atos';
+el('text',{x:0,y:22,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#fff8ef'},hub).textContent='At 1:8';
 hub.addEventListener('click',()=>{const all=MM.every(b=>b.open);MM.forEach((b,i)=>setB(i,!all))});
 function paintB(b){
-b.rc.setAttribute('fill',b.open?b.c:'#4a0f1c');
-b.t1.setAttribute('fill',b.open?'#3a0a14':'#fbeff1');
-b.t2.setAttribute('fill',b.open?'#3a0a14':'#e0b3bb');
-b.kc.setAttribute('fill',b.open?'#3a0a14':b.c);
-b.kt.setAttribute('fill',b.open?b.c:'#3a0a14');
+b.rc.setAttribute('fill',b.open?b.c:'#fbf5ec');
+b.t1.setAttribute('fill',b.open?'#fff8ef':'#5a0a0e');
+b.t2.setAttribute('fill',b.open?'#fff8ef':'#8a4a4a');
+b.kc.setAttribute('fill',b.open?'#fff8ef':b.c);
+b.kt.setAttribute('fill',b.open?b.c:'#fff8ef');
 b.kt.textContent=b.open?'−':'+';
 b.L.forEach(l=>{
 const o=b.open;
@@ -260,7 +275,7 @@ l.g.style.transform=o?'translate('+l.p[0]+'px,'+l.p[1]+'px) scale(1)':'translate
 l.g.style.opacity=o?1:0;l.g.style.pointerEvents=o?'auto':'none';
 l.line.style.opacity=o?.75:0;
 l.ck.style.opacity=disc.has(l.id)?1:0;
-l.rc.setAttribute('fill',disc.has(l.id)?'#6a1c2e':'#34080f');
+l.rc.setAttribute('fill',disc.has(l.id)?'#f3d9cf':'#fbf5ec');
 l.rc.setAttribute('stroke-width',selL===l?4:2);
 });
 }
@@ -268,7 +283,7 @@ function setB(i,o){MM[i].open=o;paintB(MM[i])}
 function toggleB(i){setB(i,!MM[i].open)}
 function counter(){$('mmCount').textContent=disc.size;$('mmBar').style.width=(disc.size/total*100)+'%'}
 function spark(){
-const cols=['#f2c14e','#ff8a65','#6cb4ff','#5ee0b0','#ff7eb6','#b9a7ff'];
+const cols=['#a3141b','#c0452a','#2f6fb3','#1f8f6b','#c2407f','#b8860b'];
 for(let i=0;i<24;i++){
 const a=i/24*Math.PI*2,r=140+Math.random()*120;
 const c=el('circle',{cx:HUB[0],cy:HUB[1],r:5,fill:cols[i%6],class:'spark'},$('mmSparks'));
@@ -283,7 +298,7 @@ const t=document.createElement('div');t.className='tt';t.textContent=l.n;
 const chip=document.createElement('span');chip.className='chip';chip.textContent=l.r;t.appendChild(chip);
 box.appendChild(t);
 const d=document.createElement('div');d.className='bd';d.textContent=l.t;box.appendChild(d);
-if(l.x){const x=document.createElement('div');x.className='bd';x.style.color='#f2c14e';x.textContent='Curiosidade: '+l.x;box.appendChild(x)}
+if(l.x){const x=document.createElement('div');x.className='bd';x.style.color='#a3141b';x.textContent='Curiosidade: '+l.x;box.appendChild(x)}
 const row=document.createElement('div');row.className='quick';
 const sb=document.createElement('button');const on=disc.has(l.id);
 sb.textContent=on?'Desmarcar':'Marcar como visto';if(on)sb.className='secondary';
@@ -295,7 +310,7 @@ function toggleSel(l){
 const was=disc.size;
 if(disc.has(l.id))disc.delete(l.id);else disc.add(l.id);
 save();MM.forEach(paintB);counter();renderInfo(l);
-if(disc.size===total&&was<total){const f=document.createElement('div');f.className='bd';f.style.color='#5ee0b0';f.style.fontWeight='700';f.textContent='Parabéns! Você marcou todas as passagens do mapa.';$('mmInfo').appendChild(f);spark()}
+if(disc.size===total&&was<total){const f=document.createElement('div');f.className='bd';f.style.color='#1f8f6b';f.style.fontWeight='700';f.textContent='Parabéns! Você marcou todas as passagens do mapa.';$('mmInfo').appendChild(f);spark()}
 }
 function openLeaf(bi,li){
 const b=MM[bi],l=b.L[li];
